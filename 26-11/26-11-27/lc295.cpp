@@ -12,7 +12,7 @@ public:
     }
     
     void addNum(int num) {
-        if(num > maxHeap.top()) {
+        if(!maxHeap.empty() && num > maxHeap.top()) {
             minHeap.emplace(num);
         } else {
             maxHeap.emplace(num);
