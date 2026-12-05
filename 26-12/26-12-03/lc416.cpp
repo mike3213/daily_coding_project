@@ -12,12 +12,17 @@ public:
             return false;
         } else {
             int target = sum / 2;
-            vector<bool> dp(size, 0);
-            for(int i = size - 1; i >= 0; --i) {
-                dp[i] = 
+            vector<bool> dp(target + 1, false);
+            dp[0] = true;
+            for(int i = 1; i < size; ++i) {
+                for(int j = target; j >= nums[i]; --j) {
+                    dp[j] = dp[j] || dp[j - nums[i]];
+                }
+                if(dp[target])
+                    return true;
             }
+            return dp[target];
         }
-
     }
 };
 
